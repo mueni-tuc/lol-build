@@ -20,7 +20,7 @@ h1{font-size:1.5rem;margin:0 0 4px;color:var(--ac)}
 h2{font-size:1rem;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:3px}
-select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem}
+select,input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem}
 button{padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx);cursor:pointer;margin-top:12px}
 ol{list-style:none;margin:0;padding:0}
 .step{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--bd)}
@@ -42,7 +42,7 @@ ol{list-style:none;margin:0;padding:0}
 <div class="card">
 <h2>1 · Du</h2>
 <div class="grid">
-<div><label for="me">Mein Champion</label><select id="me"></select></div>
+<div><label for="me">Mein Champion</label><input id="me" list="dl" placeholder="Champion tippen …" autocomplete="off" spellcheck="false"><datalist id="dl"></datalist></div>
 <div><label for="lane">Meine Lane</label>
 <select id="lane"><option>Top</option><option>Jungle</option><option>Mid</option><option>ADC</option><option>Support</option></select></div>
 </div>
@@ -68,10 +68,10 @@ function de_placeholder(){}
 function li(n,item,why,tag){return '<li class="step"><div class="n">'+n+'</div><div><div class="it">'+de(item)+(tag?'<span class="tag">'+tag+'</span>':'')+'</div><div class="why">'+esc(why)+'</div></div></li>'}
 function render(){
  var out=document.getElementById("out");
- if(!me.value){out.style.display="none";return}
+ if(!R(me)){out.style.display="none";return}
  out.style.display="block";
- var ch=C[me.value],L=lane.value,o=V[me.value]||{},t=Object.assign({},T[ch.k],o,(L=="Jungle"&&o.J)||{});
- var en=fs.map(function(s){return s.value}).filter(Boolean).map(function(n){return C[n]});
+ var ch=C[R(me)],L=lane.value,o=V[R(me)]||{},t=Object.assign({},T[ch.k],o,(L=="Jungle"&&o.J)||{});
+ var en=fs.map(R).filter(Boolean).map(function(n){return C[n]});
  var n=en.length,ad=0,ap=0,tank=0,heal=0,cc=0,asn=0,poke=0;
  en.forEach(function(e){if(e.d=="AD")ad++;else if(e.d=="AP")ap++;else{ad+=.5;ap+=.5}
   if(e.t.indexOf("t")>-1)tank++;if(e.t.indexOf("h")>-1)heal++;if(e.t.indexOf("c")>-1)cc++;if(e.t.indexOf("a")>-1)asn++;if(e.t.indexOf("p")>-1)poke++});
@@ -81,10 +81,10 @@ function render(){
  var start=t.s,sw="Standard-Start für "+me.value+".";
  if(L=="Support"){start=T.sup.s;sw="Du spielst Support: Support-Quest-Item nehmen, Ward-Kontrolle ist wichtiger als Gold.";}
  if(L=="Jungle"){start=(t.js||"Jungle-Pet")+" + Smite + Health Potion";sw="Jungle-Start. Route nach Gegner-Jungler und eigenen Lanes planen.";}
- var lc=fs[0].value?C[fs[0].value]:null;
+ var lc=R(fs[0])?C[R(fs[0])]:null;
  if(lc&&L!="Support"&&L!="Jungle"&&(lc.t.indexOf("p")>-1||lc.t.indexOf("a")>-1)&&(ch.k=="fighter"||ch.k=="marksman"||ch.k=="asn")){
   start="Doran's Shield + Health Potion";sw="Gegen "+fs[0].value+" in der Lane: mehr Überleben statt Schaden, Pokes und Burst abfangen.";
-  adapt.push(["Starter","Doran's Shield statt Doran's Blade","Lane-Gegner "+fs[0].value+" hat Poke oder Burst."]);}
+  adapt.push(["Starter","Doran's Shield statt Doran's Blade","Lane-Gegner "+R(fs[0])+" hat Poke oder Burst."]);}
  // Boots
  var boots=t.b,bw="Standardschuhe für deine Klasse.";
  if((ch.k!="mage"&&ch.k!="marksman"&&!t.kb)||cc>=3){
@@ -107,7 +107,7 @@ function render(){
  cand.forEach(function(c){if(c[0]&&!seen[c[0]]&&t.c.indexOf(c[0])<0&&sit.length<3){seen[c[0]]=1;sit.push(c)}});
  sit.forEach(function(c,i){if(i<2||true)adapt.push(["Slot "+(4+i),c[0],c[1]])});
  // Ausgabe
- document.getElementById("sum").textContent=me.value+" ("+L+")"+(V[me.value]?" · Build nach Lolalytics geprüft":" · Klassen-Vorlage, nicht championspezifisch geprüft"+(C[me.value].auto?" · Klasse/Tags automatisch aus Riot-Daten abgeleitet":""))+(n?" – gegen "+n+" Gegner: "+Math.round(adS*100)+"% AD / "+Math.round(apS*100)+"% AP":" – noch keine Gegner gewählt, Standard-Build")+".";
+ document.getElementById("sum").textContent=R(me)+" ("+L+")"+(V[R(me)]?" · Build nach Lolalytics geprüft":" · Klassen-Vorlage, nicht championspezifisch geprüft"+(C[R(me)].auto?" · Klasse/Tags automatisch aus Riot-Daten abgeleitet":""))+(n?" – gegen "+n+" Gegner: "+Math.round(adS*100)+"% AD / "+Math.round(apS*100)+"% AP":" – noch keine Gegner gewählt, Standard-Build")+".";
  var h=li(1,start,sw,"Start")+li(2,boots,bw,"Schuhe");
  t.c.forEach(function(c,i){h+=li(3+i,c,i==0?"Erstes Core-Item: baut deinen Powerspike.":"Core-Item "+(i+1)+" deiner Klasse.","Core")});
  sit.forEach(function(c,i){h+=li(6+i,c[0],c[1],"Situativ")});
@@ -115,7 +115,8 @@ function render(){
  document.getElementById("adapt").innerHTML=adapt.length?adapt.map(function(a,i){return li(i+1,a[0]+": "+a[1],a[2])}).join(""):'<li class="why">Keine Anpassungen: Wähle Gegner aus, damit die Build angepasst wird.</li>';
 }
 
-var T,V,C={},ITEM={},ver="",DEN=null;
+var T,V,C={},ITEM={},ver="",DEN=null,LK={};
+function R(i){return LK[i.value.trim().toLowerCase()]||""}
 var me=document.getElementById("me"),lane=document.getElementById("lane"),foes=document.getElementById("foes"),fs=[];
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9]/g,"")}
 function opts(first,l){return '<option value="">'+first+'</option>'+l.map(function(n){return '<option value="'+n[0].replace(/"/g,"&quot;")+'">'+n[1]+'</option>'}).join("")}
@@ -144,9 +145,10 @@ async function init(){
   note="Daten: Riot Data Dragon, Patch "+ver+" (automatisch geladen). Builds: data/builds.json (Lolalytics-Stand siehe Datei). Empfehlungen sind Faustregeln.";
  }catch(e){}
  document.getElementById("ver").textContent=note;
- me.innerHTML=opts("– Champion wählen –",list);
- ["Lane-Gegner","Gegner 2","Gegner 3","Gegner 4","Gegner 5"].forEach(function(t){var d=document.createElement("div");d.innerHTML='<label>'+t+'</label><select>'+opts("– kein Eintrag –",list)+'</select>';foes.appendChild(d);fs.push(d.querySelector("select"))});
- [me,lane].concat(fs).forEach(function(e){e.addEventListener("change",render)});
+ list.forEach(function(n){LK[n[0].toLowerCase()]=n[0];LK[n[1].toLowerCase()]=n[0]});
+ document.getElementById("dl").innerHTML=list.map(function(n){return '<option value="'+esc(n[1])+'">'}).join("");
+ ["Lane-Gegner","Gegner 2","Gegner 3","Gegner 4","Gegner 5"].forEach(function(t){var d=document.createElement("div");d.innerHTML='<label>'+t+'</label><input list="dl" placeholder="Champion tippen …" autocomplete="off" spellcheck="false">';foes.appendChild(d);fs.push(d.querySelector("input"))});
+ [me,lane].concat(fs).forEach(function(e){e.addEventListener("change",render);e.addEventListener("input",render);if(e!==lane)e.addEventListener("focus",function(){e.select()})});
  document.getElementById("reset").onclick=function(){me.value="";lane.selectedIndex=0;fs.forEach(function(s){s.value=""});render()};
  render();
 }
