@@ -1,0 +1,171 @@
+{
+ "_info": "Klassen-Vorlagen (T) und championspezifische Builds (V). Itemnamen englisch wie in Riots Daten.",
+ "T": {
+  "marksman": {
+   "s": "Doran's Blade + Health Potion",
+   "b": "Berserker's Greaves",
+   "c": [
+    "Kraken Slayer",
+    "Infinity Edge",
+    "Bloodthirster"
+   ],
+   "heal": "Mortal Reminder",
+   "pen": "Lord Dominik's Regards",
+   "dAD": "Guardian Angel",
+   "dAP": "Maw of Malmortius",
+   "cc": "Mercurial Scimitar",
+   "asn": "Guardian Angel"
+  },
+  "mage": {
+   "s": "Doran's Ring + Health Potion",
+   "b": "Sorcerer's Shoes",
+   "c": [
+    "Blackfire Torch",
+    "Shadowflame",
+    "Rabadon's Deathcap"
+   ],
+   "heal": "Morellonomicon",
+   "pen": "Void Staff",
+   "dAD": "Zhonya's Hourglass",
+   "dAP": "Banshee's Veil",
+   "cc": "Banshee's Veil",
+   "asn": "Zhonya's Hourglass"
+  },
+  "asn": {
+   "s": "Doran's Blade + Health Potion",
+   "b": "Ionian Boots of Lucidity",
+   "c": [
+    "Youmuu's Ghostblade",
+    "Opportunity",
+    "Edge of Night"
+   ],
+   "heal": "Mortal Reminder",
+   "pen": "Serylda's Grudge",
+   "dAD": "Guardian Angel",
+   "dAP": "Maw of Malmortius",
+   "cc": "Quicksilver Sash",
+   "asn": "Edge of Night"
+  },
+  "fighter": {
+   "s": "Doran's Blade + Health Potion",
+   "b": "Plated Steelcaps",
+   "c": [
+    "Trinity Force",
+    "Sterak's Gage",
+    "Death's Dance"
+   ],
+   "heal": "Chempunk Chainsword",
+   "pen": "Black Cleaver",
+   "dAD": "Frozen Heart",
+   "dAP": "Spirit Visage",
+   "cc": "Mercurial Scimitar",
+   "asn": "Guardian Angel"
+  },
+  "tank": {
+   "s": "Doran's Shield + Health Potion",
+   "b": "Plated Steelcaps",
+   "c": [
+    "Sunfire Aegis",
+    "Randuin's Omen",
+    "Jak'Sho, The Protean"
+   ],
+   "heal": "Thornmail",
+   "pen": null,
+   "dAD": "Frozen Heart",
+   "dAP": "Force of Nature",
+   "cc": "Mercury's Treads",
+   "asn": "Randuin's Omen"
+  },
+  "sup": {
+   "s": "Support-Item + Control Ward",
+   "b": "Ionian Boots of Lucidity",
+   "c": [
+    "Moonstone Renewer",
+    "Redemption",
+    "Staff of Flowing Water"
+   ],
+   "heal": "Oblivion Orb → Morellonomicon",
+   "pen": null,
+   "dAD": "Locket of the Iron Solari",
+   "dAP": "Mikael's Blessing",
+   "cc": "Mikael's Blessing",
+   "asn": "Locket of the Iron Solari"
+  }
+ },
+ "V": {
+  "Jinx": {
+   "s": "Doran's Blade + Health Potion",
+   "c": [
+    "Hexoptics C44",
+    "Runaan's Hurricane",
+    "Infinity Edge"
+   ]
+  },
+  "Ahri": {
+   "s": "Doran's Ring + Health Potion",
+   "b": "Ionian Boots of Lucidity",
+   "c": [
+    "Blackfire Torch",
+    "Lich Bane",
+    "Rabadon's Deathcap"
+   ]
+  },
+  "Ashe": {
+   "s": "Doran's Bow + Health Potion",
+   "c": [
+    "Hexoptics C44",
+    "Phantom Dancer",
+    "Infinity Edge"
+   ]
+  },
+  "Kayn": {
+   "js": "Mosstomper Seedling",
+   "b": "Ionian Boots of Lucidity",
+   "c": [
+    "Voltaic Cyclosword",
+    "Bastionbreaker",
+    "Death's Dance"
+   ],
+   "pen": "Lord Dominik's Regards",
+   "dAD": "Guardian Angel",
+   "dAP": "Spirit Visage",
+   "asn": "Edge of Night",
+   "cc": "Mercurial Scimitar"
+  },
+  "Master Yi": {
+   "js": "Mosstomper Seedling",
+   "kb": 1,
+   "b": "Gluttonous Greaves",
+   "c": [
+    "Kraken Slayer",
+    "The Collector",
+    "Infinity Edge"
+   ],
+   "pen": "Lord Dominik's Regards",
+   "dAD": "Death's Dance",
+   "dAP": "Maw of Malmortius",
+   "asn": "Guardian Angel",
+   "cc": "Mercurial Scimitar",
+   "heal": "Mortal Reminder"
+  },
+  "Quinn": {
+   "s": "Doran's Blade + Health Potion",
+   "js": "Mosstomper Seedling",
+   "b": "Boots of Swiftness",
+   "kb": 1,
+   "c": [
+    "Profane Hydra",
+    "The Collector",
+    "Edge of Night"
+   ],
+   "J": {
+    "b": "Gluttonous Greaves",
+    "c": [
+     "Hubris",
+     "The Collector",
+     "Edge of Night"
+    ]
+   }
+  }
+ }
+}
